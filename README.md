@@ -1,59 +1,38 @@
-# CountriesExplorer
+# Atlas — Countries Explorer
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.0.
+Explorador de países em Angular, com busca, filtro de região, ordenação e inspeção dos detalhes.
 
-## Development server
+## O que está implementado
 
-To start a local development server, run:
+- Busca por nome em português, nome oficial, capital e código, sem distinção de acentos.
+- Filtros combinados e ordenação alfabética ou por área.
+- Diálogo nativo para capital, região, idiomas, moedas e área.
+- Contrato de dados validado, carregamento, erro com retentativa e resultados vazios.
+- Snapshot de 250 países e territórios, versionado com origem e licença.
 
-```bash
-ng serve
+## Executar
+
+Node.js 22 para as ferramentas JavaScript.
+
+```sh
+npm ci
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Abra http://localhost:4200.
 
-## Code scaffolding
+## Verificação
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```sh
+npm run test
+npm run build
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+[Notas da revisão e limites de validação](REVIEW.md).
 
-```bash
-ng generate --help
-```
+## Escopo e decisões
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- O endpoint REST Countries v3.1 usado como referência original foi descontinuado e deixou de fornecer uma lista. Esta versão usa um snapshot aberto e não exige chave paga.
+- Dados: https://github.com/mledoze/countries, licença ODbL 1.0. O commit e a data estão em data/source.json; a licença original está em data/LICENSE.countries.txt e se aplica ao banco derivado public/countries.json.
+- Para atualizar o snapshot, execute node scripts/update-countries.mjs e revise o diff; não é executado automaticamente durante build ou teste.
+- A área é medida em km²; população não é exibida porque não consta no dataset selecionado.
